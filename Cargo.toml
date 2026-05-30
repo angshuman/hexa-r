@@ -1,0 +1,27 @@
+[package]
+name = "hexa-r"
+version = "0.1.0"
+edition = "2021"
+authors = ["Angshuman Sarkar"]
+description = "Rust port of HexaDb - a schemaless graph database using SPO triples with full hexastore (6-way) indexing"
+license = "MIT"
+repository = "https://github.com/angshuman/hexa-r"
+
+[dependencies]
+sled = "0.34"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+bytes = "1.0"
+clap = { version = "4.5", features = ["derive"], optional = true }
+
+[features]
+default = []
+cli = ["dep:clap"]
+
+[[bin]]
+name = "hexadb"
+path = "src/main.rs"
+required-features = ["cli"]
+
+

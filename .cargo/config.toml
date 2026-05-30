@@ -1,0 +1,48 @@
+# .cargo/config.toml
+#
+# This file contains useful Cargo configuration for the hexadb-rust project.
+#
+# Windows Note:
+#   The default msvc toolchain often has broken `link.exe` issues when building
+#   certain crates (especially with clap and Windows dependencies).
+#
+#   We recommend using the stable-x86_64-pc-windows-gnu toolchain on Windows
+#   until your MSVC C++ Build Tools are properly configured.
+#
+#   The Makefile, justfile, and scripts/ automatically handle this for you.
+#
+#   You can still force the gnu toolchain manually:
+#       cargo +stable-x86_64-pc-windows-gnu test
+
+[build]
+# You can set a default target here if desired:
+# target = "x86_64-pc-windows-gnu"
+
+# Recommended rustflags (uncomment if needed)
+# rustflags = ["-C", "target-cpu=native"]
+
+[target.x86_64-pc-windows-gnu]
+# Settings specific to the gnu target on Windows.
+# If you have mingw-w64 installed via rustup, these can help.
+# linker = "x86_64-w64-mingw32-gcc"   # usually not needed with rustup
+
+[target.x86_64-pc-windows-msvc]
+# You can force a specific linker here if you have multiple MSVC installations.
+# linker = "link.exe"
+
+[env]
+# Example: force certain behavior (uncomment as needed)
+# RUST_BACKTRACE = "1"
+
+# On Windows, some people set this to prefer gnu when possible,
+# but the +toolchain prefix in the Makefile/scripts is more reliable.
+# CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER = "x86_64-w64-mingw32-gcc"
+
+[alias]
+# You can define short aliases here:
+# t = "test"
+# b = "build"
+# c = "check"
+
+# Example (use with care):
+# test-windows = "+stable-x86_64-pc-windows-gnu test"
